@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>06.06.2026 — Ulan ✦</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Lato:wght@300;400&family=DM+Mono:wght@300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="fireflies" id="fireflies"></div>
+  <div class="grain"></div>
+
+  <!-- ══ HERO ════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-bg-text">FIRST MEET</div>
+
+    <div class="hero-content">
+      <div class="hero-stamp">
+        <span>Sabtu</span>
+        <span class="stamp-date">06</span>
+        <span>Juni 2026</span>
+      </div>
+
+      <div class="hero-center">
+        <p class="hero-eyebrow">Day 1</p>
+        <h1 class="hero-name">
+          <em>Fatma</em>
+          <strong>Wulandari</strong>
+        </h1>
+        <p class="hero-location">
+          <span class="loc-dot">◉</span>
+          Remboelan · Bintaro Xchange
+        </p>
+      </div>
+
+      <div class="hero-side">
+        <p class="side-text">Hari yang<br/>tidak akan<br/>terlupakan</p>
+      </div>
+    </div>
+
+    <div class="hero-ticker">
+      <div class="ticker-inner">
+        <span>first meet</span><span>✦</span>
+        <span>06.06.2026</span><span>✦</span>
+        <span>remboelan bintaro</span><span>✦</span>
+        <span>ulan</span><span>✦</span>
+        <span>first meet</span><span>✦</span>
+        <span>06.06.2026</span><span>✦</span>
+        <span>remboelan bintaro</span><span>✦</span>
+        <span>ulan</span><span>✦</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PHOTO GALLERY ════════════════════════ -->
+  <section class="gallery-section">
+    <div class="gallery-header">
+      <h2 class="gallery-title">Momen Kita</h2>
+      <p class="gallery-sub">Upload foto kenangan hari ini</p>
+    </div>
+
+    <!-- Upload Area -->
+    <div class="upload-area" id="uploadArea">
+      <input type="file" id="photoInput" accept="image/*" multiple hidden />
+      <div class="upload-inner" id="uploadTrigger">
+        <div class="upload-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+        </div>
+        <p class="upload-text">Klik atau seret foto ke sini</p>
+        <p class="upload-hint">Foto akan muncul sebagai galeri & cover lagu</p>
+      </div>
+    </div>
+
+    <!-- Photo Grid -->
+    <div class="photo-grid" id="photoGrid">
+      <!-- photos added dynamically -->
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+      <button class="lb-close" id="lbClose">✕</button>
+      <button class="lb-nav lb-prev" id="lbPrev">‹</button>
+      <img class="lb-img" id="lbImg" src="" alt="" />
+      <button class="lb-nav lb-next" id="lbNext">›</button>
+      <p class="lb-caption" id="lbCaption"></p>
+    </div>
+  </section>
+
+  <!-- ══ MUSIC PLAYER ══════════════════════════ -->
+  <section class="player-section">
+    <div class="player-wrap">
+
+      <!-- Cover art with upload -->
+      <div class="cover-zone">
+        <div class="cover-disc" id="coverDisc">
+          <div class="disc-grooves"></div>
+          <div class="disc-label" id="discLabel">
+            <img id="coverImg" src="" alt="" style="display:none" />
+            <div class="disc-default" id="discDefault">
+              <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1014 17V7h4V3h-6z"/></svg>
+            </div>
+          </div>
+        </div>
+        <!-- Upload cover button -->
+        <button class="cover-upload-btn" id="coverUploadBtn" title="Ganti cover foto">
+          <svg viewBox="0 0 24 24"><path d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><circle cx="12" cy="13" r="3"/></svg>
+          Ganti Cover
+        </button>
+        <input type="file" id="coverInput" accept="image/*" hidden />
+      </div>
+
+      <!-- Player UI -->
+      <div class="player-ui">
+        <div class="player-tag">
+          <span class="live-dot"></span> Now Playing
+        </div>
+
+        <div class="player-info">
+          <p class="p-artist">Nuca</p>
+          <h2 class="p-title" id="pTitle">Masa ini, Nanti, dan Masa Indah Lainnya</h2>
+        </div>
+
+        <!-- Waveform visual -->
+        <div class="waveform" id="waveform">
+          <div class="progress-bar" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+            <div class="progress-thumb" id="progressThumb"></div>
+          </div>
+          <div class="times">
+            <span id="timeCur">0:00</span>
+            <span id="timeTotal">0:00</span>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+          <button class="ctrl" id="btnPrev">
+            <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+          </button>
+          <button class="ctrl play-ctrl" id="btnPlay">
+            <svg id="iconPlay" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <svg id="iconPause" viewBox="0 0 24 24" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+          <button class="ctrl" id="btnNext">
+            <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zm2.5-6L15 6v12z"/></svg>
+          </button>
+        </div>
+
+        <!-- Volume -->
+        <div class="vol-row">
+          <svg viewBox="0 0 24 24" class="vol-ico"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+          <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8" />
+        </div>
+
+        <!-- Tracklist -->
+        <div class="tracklist">
+          <div class="track active" data-src="assets/fatmaaa.mp3" data-index="0">
+            <span class="tn">01</span>
+            <div class="ti">
+              <span class="tname">Masa ini, Nanti, dan Masa Indah Lainnya</span>
+              <span class="tartist">Nuca</span>
+            </div>
+            <span class="tbar">♪</span>
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CLOSING ═══════════════════════════════ -->
+  <section class="closing">
+    <div class="closing-inner">
+      <div class="closing-ornament">✦ ✦ ✦</div>
+      <p class="closing-quote">
+        "Semoga hari ini adalah awal,<br/>dari <br/>
+        <em>masa indah lainnya.</em>"
+      </p>
+      <p class="closing-sig">Rohman - 06 · 06 · 2026</p>
+    </div>
+  </section>
+
+  <audio id="audio" preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
